@@ -3,6 +3,11 @@
  * Collections are stored by unique sprite id (no collision across seasons).
  */
 import {
+  C7MS_FAMILIES,
+  C7MS_SPRITES,
+  C7MS_VARIANT_ORDER,
+} from './c7ms'
+import {
   C7S4_FAMILIES,
   C7S4_SPRITES,
   C7S4_VARIANT_ORDER,
@@ -16,7 +21,7 @@ import {
   type Variant,
 } from './sprites'
 
-export type SeasonId = 'c7s3' | 'c7s4'
+export type SeasonId = 'c7s3' | 'c7s4' | 'c7ms'
 
 export interface SeasonMeta {
   id: SeasonId
@@ -37,6 +42,12 @@ export interface SeasonCatalog {
 
 export const SEASONS: SeasonMeta[] = [
   {
+    id: 'c7ms',
+    shortLabel: 'C7 MS',
+    label: 'Chapter 7 Mini Season',
+    subtitle: 'Treasure Hunters',
+  },
+  {
     id: 'c7s4',
     shortLabel: 'C7 S4',
     label: 'Chapter 7 Season 4',
@@ -50,7 +61,7 @@ export const SEASONS: SeasonMeta[] = [
   },
 ]
 
-export const DEFAULT_SEASON_ID: SeasonId = 'c7s4'
+export const DEFAULT_SEASON_ID: SeasonId = 'c7ms'
 
 export const SEASON_STORAGE_KEY = 'fortnite-sprite-squad-season'
 
@@ -67,12 +78,19 @@ const CATALOGS: Record<SeasonId, SeasonCatalog> = {
     sprites: C7S4_SPRITES,
     variantOrder: C7S4_VARIANT_ORDER,
   },
+  c7ms: {
+    id: 'c7ms',
+    families: C7MS_FAMILIES,
+    sprites: C7MS_SPRITES,
+    variantOrder: C7MS_VARIANT_ORDER,
+  },
 }
 
 /** Union of every season’s sprites — for lookups in plans / voice / import. */
 export const ALL_SPRITES: SpriteEntry[] = [
   ...C7S3_SPRITES,
   ...C7S4_SPRITES,
+  ...C7MS_SPRITES,
 ]
 
 export const ALL_SPRITE_BY_ID: Record<string, SpriteEntry> = Object.fromEntries(
@@ -84,7 +102,7 @@ let activeSeasonId: SeasonId = DEFAULT_SEASON_ID
 export function loadSeasonId(): SeasonId {
   try {
     const raw = localStorage.getItem(SEASON_STORAGE_KEY)
-    if (raw === 'c7s3' || raw === 'c7s4') {
+    if (raw === 'c7s3' || raw === 'c7s4' || raw === 'c7ms') {
       activeSeasonId = raw
       return raw
     }

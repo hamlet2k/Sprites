@@ -84,6 +84,11 @@ const es: MessageTree = {
     gem: 'Gema',
     quack: 'Quack',
     'cheat-master': 'Cheat Master',
+    'loot-hacker': 'Loot Hacker',
+    'bounty-hunter': 'Cazarrecompensas',
+    'trick-or-treat': 'Truco o trato',
+    fortune: 'Fortuna',
+    cursed: 'Maldito',
   },
   season: {
     label: 'Temporada',
@@ -141,6 +146,14 @@ const es: MessageTree = {
       quack: 'Variante especial temática Quack',
       'cheat-master':
         'Todas las entradas cuentan como correctas al introducir códigos trampas del mapa',
+      'loot-hacker':
+        'Aumenta la probabilidad de que tus Loot Hacks generen objetos',
+      'bounty-hunter':
+        'Probabilidad de encontrar espíritus al eliminar oponentes; solo gana XP de espíritu por eliminaciones',
+      'trick-or-treat': 'Probabilidad de encontrar dulces al abrir contenedores',
+      fortune: 'Revela cofres cercanos',
+      cursed:
+        'Aumenta la probabilidad de encontrar variantes raras de espíritus, pero el agua te daña',
     },
   },
   collection: {

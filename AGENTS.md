@@ -51,8 +51,9 @@ Env (optional cloud): see `.env.example` — `VITE_SUPABASE_URL`, `VITE_SUPABASE
 | `src/components/AuthModal.tsx` | Sign in / sign up / forgot password / OAuth |
 | `src/lib/squadScore.ts` | Sparse overwrite / room wipe guards |
 | `src/data/sprites.ts` | C7S3 catalog (names/abilities stay EN as game data) |
-| `src/data/c7s4.ts` | C7S4 Override catalog (Gold + Cheat Master at launch) |
-| `src/data/seasons.ts` | Season registry + active catalog (`c7s3` / `c7s4`) |
+| `src/data/c7s4.ts` | C7S4 Override catalog (27 families; Gold, Cheat Master, Loot Hacker, Bounty Hunter, Trick or Treat, Quack) |
+| `src/data/c7ms.ts` | C7 mini-season Treasure Hunters catalog (Base + Fortune; Cursed + Lil' Uzi Vert Jr. omitted until released) |
+| `src/data/seasons.ts` | Season registry + active catalog (`c7s3` / `c7s4` / `c7ms`; default `c7ms`) |
 | `src/i18n/` | `en.ts`, `es.ts`, `catalog.ts`, `I18nProvider` |
 | `src/types.ts` | `Player`, `SquadState`, `BringAssignment`, etc. |
 
@@ -143,7 +144,7 @@ Latest on main when this file was written: see `git log -1`. Prefer **code + thi
 7. **Never commit OAuth client secrets.** Configure Google/Discord only in Supabase Auth providers. Frontend only needs `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`.
 4. Suggestion copy for plans uses `buildSuggestionPlan(state, locale)` — regenerate plan after locale change to refresh reason text.
 5. Do not invent exploits or attack remote systems; local defensive fixes only.
-6. Catalog updates: `src/data/sprites.ts` when Epic ships new sprites/variants.
+6. Catalog updates: edit the season file (`sprites.ts` / `c7s4.ts` / `c7ms.ts`) when Epic ships new sprites/variants. New season: add `src/data/<id>.ts`, register it in `seasons.ts` (SeasonId, SEASONS, CATALOGS, ALL_SPRITES, loadSeasonId), add new variant keys to `Variant` + `variantRarityWeight` in `sprites.ts`, EN/ES `variant` + `effects.variant` strings, and voice aliases in `src/lib/voiceSpriteLookup.ts`. Source of truth: fortnite.gg/sprites (`data-season`, `data-variant`, icon filenames).
 
 ## Quick “resume elsewhere” checklist
 

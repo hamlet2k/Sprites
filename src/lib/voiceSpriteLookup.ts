@@ -99,6 +99,38 @@ const VARIANT_ALIASES: { variant: Exclude<Variant, 'base'>; aliases: string[] }[
         'código',
       ],
     },
+    {
+      variant: 'loot-hacker',
+      aliases: ['loot hacker', 'loothacker', 'hacker', 'jaquer'],
+    },
+    {
+      variant: 'bounty-hunter',
+      aliases: [
+        'bounty hunter',
+        'bountyhunter',
+        'bounty',
+        'cazarrecompensas',
+        'caza recompensas',
+      ],
+    },
+    {
+      variant: 'trick-or-treat',
+      aliases: [
+        'trick or treat',
+        'trick treat',
+        'halloween',
+        'truco o trato',
+        'dulce o truco',
+      ],
+    },
+    {
+      variant: 'fortune',
+      aliases: ['fortune', 'fortuna', 'jeweled', 'enjoyado'],
+    },
+    {
+      variant: 'cursed',
+      aliases: ['cursed', 'maldito', 'maldita', 'curse'],
+    },
   ]
 
 /** Family id → spoken nicknames (EN + ES + common mishears). */
@@ -248,6 +280,34 @@ const FAMILY_ALIASES: Record<string, string[]> = {
     'tormenta',
     'explorador',
   ],
+  'mega-man': ['mega man', 'megaman', 'mega', 'rockman'],
+  overshield: ['overshield', 'over shield', 'sobreescudo', 'escudo extra'],
+  pond: ['pond', 'estanque', 'frog', 'rana', 'super jump'],
+  'x-ray': ['x-ray', 'x ray', 'xray', 'rayos x'],
+  onigiri: ['onigiri', 'rice ball', 'bola de arroz'],
+  blinky: ['blinky', 'pacman ghost', 'pac man'],
+  'dumpster-dive': ['dumpster dive', 'dumpster', 'basurero', 'contenedor'],
+  birthday: ['birthday', 'cumpleanos', 'cumpleaños', 'cake', 'pastel', 'torta'],
+  'crash-bandicoot': ['crash bandicoot', 'crash', 'bandicoot'],
+  morgana: ['morgana'],
+  'spooky-dash': ['spooky dash', 'spooky', 'dash', 'phase dash'],
+  'the-deer': ['the deer', 'deer', 'ciervo', 'venado'],
+  vampire: ['vampire', 'vampiro', 'vampira'],
+  honey: ['honey', 'miel', 'bee', 'abeja', 'bees'],
+  'one-wish-willow': ['one wish willow', 'wish willow', 'willow', 'deseo'],
+  // C7 mini-season Treasure Hunters
+  halfpeeld: ['halfpeeld', 'half peeled', 'halfpeel', 'half peel', 'medio pelado'],
+  're-pete': ['re-pete', 'repete', 're pete', 'pete', 'parrot', 'loro', 'perico'],
+  'barry-ofish': ['barry ofish', 'barry o fish', 'barry', 'barrel of fish', 'barril'],
+  wayfinder: ['wayfinder', 'way finder', 'compass', 'brujula', 'brújula'],
+  chester: ['chester', 'treasure chest', 'cofre'],
+  kelper: ['kelper', 'kelp', 'alga'],
+  exmarks: ['exmarks', 'ex marks', 'x marks', 'treasure map', 'mapa del tesoro'],
+  'lil-squibbly': ['lil squibbly', 'little squibbly', 'squibbly', 'squid', 'calamar'],
+  'lil-flacko': ['lil flacko', 'little flacko', 'flacko', 'asap rocky', 'asap'],
+  plundarrgh: ['plundarrgh', 'plundargh', 'plunder', 'coin pile', 'monedas'],
+  'transponder-snail': ['transponder snail', 'den den mushi', 'snail', 'caracol'],
+  'sweet-dreams': ['sweet dreams', 'dulces suenos', 'dulces sueños'],
 }
 
 function levenshtein(a: string, b: string): number {

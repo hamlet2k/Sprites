@@ -83,6 +83,11 @@ const en: MessageTree = {
     gem: 'Gem',
     quack: 'Quack',
     'cheat-master': 'Cheat Master',
+    'loot-hacker': 'Loot Hacker',
+    'bounty-hunter': 'Bounty Hunter',
+    'trick-or-treat': 'Trick or Treat',
+    fortune: 'Fortune',
+    cursed: 'Cursed',
   },
   season: {
     label: 'Season',
@@ -134,6 +139,13 @@ const en: MessageTree = {
       quack: 'Special Quack themed variant',
       'cheat-master':
         'All inputs count as correct when entering world cheat codes',
+      'loot-hacker': 'Increases chances of spawning items from your Loot Hacks',
+      'bounty-hunter':
+        'Chance to find sprites when eliminating opponents; only gains Sprite XP from eliminations',
+      'trick-or-treat': 'Chance to find candy when opening containers',
+      fortune: 'Reveals nearby Chests',
+      cursed:
+        'Increases chance of finding rare Sprite variants, but water damages you',
     },
   },
   collection: {

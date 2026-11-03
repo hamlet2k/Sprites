@@ -16,6 +16,13 @@ export type Variant =
   | 'quack'
   /** C7S4 Override — easier cheat-code entry */
   | 'cheat-master'
+  /** C7S4 Override mid-season variants */
+  | 'loot-hacker'
+  | 'bounty-hunter'
+  | 'trick-or-treat'
+  /** C7 mini-season Treasure Hunters */
+  | 'fortune'
+  | 'cursed'
 
 export type SortMode = 'type' | 'rarity' | 'dust'
 
@@ -60,6 +67,13 @@ const VARIANT_BONUS: Record<Exclude<Variant, 'base'>, string> = {
   gem: '30% less fall damage',
   quack: 'Special Quack themed variant',
   'cheat-master': 'All inputs count as correct when entering world cheat codes',
+  'loot-hacker': 'Increases chances of spawning items from your Loot Hacks',
+  'bounty-hunter':
+    'Chance to find sprites when eliminating opponents; only gains Sprite XP from eliminations',
+  'trick-or-treat': 'Chance to find candy when opening containers',
+  fortune: 'Reveals nearby Chests',
+  cursed:
+    'Increases chance of finding rare Sprite variants, but water damages you',
 }
 
 const SPECIAL_SUMMON: Record<Exclude<Rarity, 'special'>, number> = {
@@ -640,6 +654,11 @@ function rarityWeight(sprite: SpriteEntry): number {
       gem: 22,
       quack: 24,
       'cheat-master': 16,
+      'loot-hacker': 16,
+      'bounty-hunter': 16,
+      'trick-or-treat': 16,
+      fortune: 12,
+      cursed: 20,
     }
     return v[sprite.variant] + familyRarityWeight(sprite.familyId)
   }
