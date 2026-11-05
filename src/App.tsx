@@ -997,7 +997,7 @@ export default function App() {
       need: missing + lost,
       unmastered,
     }
-  }, [selectedPlayer])
+  }, [selectedPlayer, SPRITES])
 
   const statusFilterSummaryLabel = useMemo(() => {
     switch (statusFilter) {
@@ -1056,7 +1056,16 @@ export default function App() {
         return { family, sprites }
       })
       .filter((g) => g.sprites.length > 0)
-  }, [selectedPlayer, query, variantFilter, statusFilter, sortMode])
+  }, [
+    selectedPlayer,
+    query,
+    variantFilter,
+    statusFilter,
+    sortMode,
+    SPRITES,
+    SPRITE_FAMILIES,
+    VARIANT_ORDER,
+  ])
 
   function onSpriteTap(sprite: SpriteEntry) {
     if (!isViewingOwnCollection) return
