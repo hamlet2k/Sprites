@@ -3550,7 +3550,7 @@ export default function App() {
 }
 
 /** Optional voluntary tips — never gates features. */
-const KOFI_URL = 'https://ko-fi.com/hamlet2k'
+const KOFI_URL = 'https://ko-fi.com/sphereconnect'
 const GITHUB_URL = 'https://github.com/hamlet2k/Sprites'
 
 /** Stable key for tracking which plan exchanges were already applied. */

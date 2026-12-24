@@ -27,7 +27,7 @@ Sprite Squad is **completely free** — no paywalls, no exclusive features.
 
 Optional tip (hosting / coffee / spare time):
 
-**[ko-fi.com/hamlet2k](https://ko-fi.com/hamlet2k)**
+**[ko-fi.com/sphereconnect](https://ko-fi.com/sphereconnect)**
 
 ## Run locally
 
