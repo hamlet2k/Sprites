@@ -13,6 +13,11 @@ import {
   C7S4_VARIANT_ORDER,
 } from './c7s4'
 import {
+  INF1_FAMILIES,
+  INF1_SPRITES,
+  INF1_VARIANT_ORDER,
+} from './inf1'
+import {
   SPRITE_FAMILIES as C7S3_FAMILIES,
   SPRITES as C7S3_SPRITES,
   VARIANT_ORDER as C7S3_VARIANT_ORDER,
@@ -21,7 +26,7 @@ import {
   type Variant,
 } from './sprites'
 
-export type SeasonId = 'c7s3' | 'c7s4' | 'c7ms'
+export type SeasonId = 'inf1' | 'c7ms' | 'c7s3' | 'c7s4'
 
 export interface SeasonMeta {
   id: SeasonId
@@ -42,6 +47,12 @@ export interface SeasonCatalog {
 
 export const SEASONS: SeasonMeta[] = [
   {
+    id: 'inf1',
+    shortLabel: '∞ S1',
+    label: 'Fortnite Infinite Season 1',
+    subtitle: 'Infinite',
+  },
+  {
     id: 'c7ms',
     shortLabel: 'C7 MS',
     label: 'Chapter 7 Mini Season',
@@ -61,11 +72,17 @@ export const SEASONS: SeasonMeta[] = [
   },
 ]
 
-export const DEFAULT_SEASON_ID: SeasonId = 'c7ms'
+export const DEFAULT_SEASON_ID: SeasonId = 'inf1'
 
 export const SEASON_STORAGE_KEY = 'fortnite-sprite-squad-season'
 
 const CATALOGS: Record<SeasonId, SeasonCatalog> = {
+  inf1: {
+    id: 'inf1',
+    families: INF1_FAMILIES,
+    sprites: INF1_SPRITES,
+    variantOrder: INF1_VARIANT_ORDER,
+  },
   c7s3: {
     id: 'c7s3',
     families: C7S3_FAMILIES,
@@ -88,6 +105,7 @@ const CATALOGS: Record<SeasonId, SeasonCatalog> = {
 
 /** Union of every season’s sprites — for lookups in plans / voice / import. */
 export const ALL_SPRITES: SpriteEntry[] = [
+  ...INF1_SPRITES,
   ...C7S3_SPRITES,
   ...C7S4_SPRITES,
   ...C7MS_SPRITES,
@@ -99,12 +117,14 @@ export const ALL_SPRITE_BY_ID: Record<string, SpriteEntry> = Object.fromEntries(
 
 let activeSeasonId: SeasonId = DEFAULT_SEASON_ID
 
+const VALID_SEASON_IDS: SeasonId[] = ['inf1', 'c7ms', 'c7s3', 'c7s4']
+
 export function loadSeasonId(): SeasonId {
   try {
     const raw = localStorage.getItem(SEASON_STORAGE_KEY)
-    if (raw === 'c7s3' || raw === 'c7s4' || raw === 'c7ms') {
-      activeSeasonId = raw
-      return raw
+    if (raw && (VALID_SEASON_IDS as string[]).includes(raw)) {
+      activeSeasonId = raw as SeasonId
+      return activeSeasonId
     }
   } catch {
     /* ignore */

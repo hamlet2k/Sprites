@@ -88,6 +88,9 @@ const en: MessageTree = {
     'trick-or-treat': 'Trick or Treat',
     fortune: 'Fortune',
     cursed: 'Cursed',
+    infinite: 'Infinite',
+    frozen: 'Frozen',
+    'out-of-time': 'Out of Time',
   },
   season: {
     label: 'Season',
@@ -146,6 +149,11 @@ const en: MessageTree = {
       fortune: 'Reveals nearby Chests',
       cursed:
         'Increases chance of finding rare Sprite variants, but water damages you',
+      infinite:
+        'While in Infinite POIs, passively gain Sprite Dust every few seconds',
+      frozen: 'Low chance of finding very rare loot in each chest opened',
+      'out-of-time':
+        'While in Infinite POIs, passively gain Sprite Dust every few seconds',
     },
   },
   collection: {
