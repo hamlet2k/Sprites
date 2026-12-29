@@ -89,6 +89,9 @@ const es: MessageTree = {
     'trick-or-treat': 'Truco o trato',
     fortune: 'Fortuna',
     cursed: 'Maldito',
+    infinite: 'Infinite',
+    frozen: 'Frozen',
+    'out-of-time': 'Fuera de tiempo',
   },
   season: {
     label: 'Temporada',
@@ -154,6 +157,12 @@ const es: MessageTree = {
       fortune: 'Revela cofres cercanos',
       cursed:
         'Aumenta la probabilidad de encontrar variantes raras de espíritus, pero el agua te daña',
+      infinite:
+        'En POIs Infinite, ganas Polvo de Espíritu pasivamente cada pocos segundos',
+      frozen:
+        'Baja probabilidad de encontrar botín muy raro en cada cofre que abras',
+      'out-of-time':
+        'En POIs Infinite, ganas Polvo de Espíritu pasivamente cada pocos segundos',
     },
   },
   collection: {

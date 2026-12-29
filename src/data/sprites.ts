@@ -23,6 +23,10 @@ export type Variant =
   /** C7 mini-season Treasure Hunters */
   | 'fortune'
   | 'cursed'
+  /** Infinite Season 1 */
+  | 'infinite'
+  | 'frozen'
+  | 'out-of-time'
 
 export type SortMode = 'type' | 'rarity' | 'dust'
 
@@ -74,6 +78,11 @@ const VARIANT_BONUS: Record<Exclude<Variant, 'base'>, string> = {
   fortune: 'Reveals nearby Chests',
   cursed:
     'Increases chance of finding rare Sprite variants, but water damages you',
+  infinite:
+    'While in Infinite POIs, passively gain Sprite Dust every few seconds',
+  frozen: 'Low chance of finding very rare loot in each chest opened',
+  'out-of-time':
+    'While in Infinite POIs, passively gain Sprite Dust every few seconds',
 }
 
 const SPECIAL_SUMMON: Record<Exclude<Rarity, 'special'>, number> = {
@@ -659,6 +668,9 @@ function rarityWeight(sprite: SpriteEntry): number {
       'trick-or-treat': 16,
       fortune: 12,
       cursed: 20,
+      infinite: 14,
+      frozen: 16,
+      'out-of-time': 15,
     }
     return v[sprite.variant] + familyRarityWeight(sprite.familyId)
   }

@@ -131,6 +131,25 @@ const VARIANT_ALIASES: { variant: Exclude<Variant, 'base'>; aliases: string[] }[
       variant: 'cursed',
       aliases: ['cursed', 'maldito', 'maldita', 'curse'],
     },
+    {
+      variant: 'infinite',
+      aliases: ['infinite', 'infinito', 'infinita', 'inf'],
+    },
+    {
+      variant: 'frozen',
+      aliases: ['frozen', 'congelado', 'congelada', 'ice', 'hielo'],
+    },
+    {
+      variant: 'out-of-time',
+      aliases: [
+        'out of time',
+        'outoftime',
+        'fuera de tiempo',
+        'sin tiempo',
+        'time out',
+        'timeout',
+      ],
+    },
   ]
 
 /** Family id → spoken nicknames (EN + ES + common mishears). */
@@ -308,6 +327,38 @@ const FAMILY_ALIASES: Record<string, string[]> = {
   plundarrgh: ['plundarrgh', 'plundargh', 'plunder', 'coin pile', 'monedas'],
   'transponder-snail': ['transponder snail', 'den den mushi', 'snail', 'caracol'],
   'sweet-dreams': ['sweet dreams', 'dulces suenos', 'dulces sueños'],
+  'lil-uzi-vert-jr': [
+    'lil uzi vert jr',
+    'lil uzi',
+    'uzi vert',
+    'uzi',
+    'lil uzi vert junior',
+  ],
+  zee: ['zee', 'z', 'zero dash', 'dash sprite'],
+  'mini-miku': ['mini miku', 'miku', 'hatsune', 'hatsune miku'],
+  squiplash: ['squiplash', 'squid splash', 'calamari', 'calamar pirata'],
+  'sir-oscar-the-second': [
+    'sir oscar the second',
+    'sir oscar',
+    'oscar',
+    'white tiger',
+    'tigre blanco',
+  ],
+  // Infinite Season 1
+  fin: ['fin', 'infinity', 'infinito fin'],
+  nox: ['nox', 'knocks'],
+  cammo: ['cammo', 'camo', 'ammo sprite'],
+  dirk: ['dirk', 'assassin', 'asesino'],
+  burdie: ['burdie', 'burdee', 'birdie', 'pajarito'],
+  durrry: ['durrry', 'durry', 'durr', 'burger'],
+  maddival: ['maddival', 'medieval', 'knight', 'caballero'],
+  specks: ['specks', 'specs', 'owl', 'buho', 'búho'],
+  stitchup: ['stitchup', 'stitch up', 'stitch', 'doctor', 'dr'],
+  fixem: ['fixem', 'fix em', 'mechanic', 'motorhead'],
+  glitch: ['glitch', 'glich'],
+  snowbud: ['snowbud', 'snow bud', 'snowman', 'muneco de nieve', 'muñeco de nieve'],
+  chiri: ['chiri', 'cheer', 'revive'],
+  pepp: ['pepp', 'pep', 'pepper', 'habanero', 'spicy'],
 }
 
 function levenshtein(a: string, b: string): number {
